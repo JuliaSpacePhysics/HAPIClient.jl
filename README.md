@@ -33,6 +33,10 @@ data["BGSEc"]
 parent(var)   # values
 times(var)    # timestamps
 getmeta(var)  # metadata
+
+# Fetch the request (e.g. into a file cache), then parse it offline
+path = download(HAPIClient.data_url(CDAWeb, "AC_H0_MFI", "Magnitude", tmin, tmax))
+data = HAPIClient.read_data(path, hapi(CDAWeb, "AC_H0_MFI", "Magnitude"))
 ```
 
 ## Elsewhere

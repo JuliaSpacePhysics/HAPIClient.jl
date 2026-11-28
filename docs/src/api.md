@@ -9,6 +9,8 @@ CurrentModule = HAPIClient
 ```@docs; canonical=false
 hapi
 get_data
+data_url
+read_data
 ```
 
 ## Types

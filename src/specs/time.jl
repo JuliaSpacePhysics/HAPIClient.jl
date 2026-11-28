@@ -74,12 +74,7 @@ parse_hapi_time(t::Dates.TimeType) = HAPITime(t)
 hapi_times(t::AbstractVector{HAPITime}) = t
 hapi_times(t::AbstractVector) = HAPITime[parse_hapi_time(x) for x in t]
 
-"""
-    HAPIDateTime(t)
-
-Format `t` (a string or any `Dates.TimeType`) as a HAPI request time string,
-at millisecond precision unless `t` carries sub-millisecond digits.
-"""
+# Format `t` as a HAPI request time string, at millisecond precision unless `t` carries sub-millisecond digits
 function HAPIDateTime(t)
     ts = parse_hapi_time(t)
     fmt = iszero(Dates.value(ts) % 1_000_000) ? DEFAULT_DATE_FORMAT : NS_DATE_FORMAT

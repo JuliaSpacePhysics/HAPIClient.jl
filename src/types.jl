@@ -50,9 +50,10 @@ Base.getindex(x::HAPIVariables, name::AbstractString) = getindex(parent(x), Symb
 
 Base.show(io::IO, x::HAPIVariables) = show(io, parent(x))
 function Base.show(io::IO, m::MIME"text/plain", var::HAPIVariables)
-    print(io, "HAPIVariables: ")
-    printstyled(io, id(var), color = 209)
-    print(io, " (", getfield(var, :uri), ")")
+    print(io, "HAPIVariables:")
+    isnothing(server(var)) || (print(io, " "); printstyled(io, id(var), color = 209))
+    uri = string(getfield(var, :uri))
+    isempty(uri) || print(io, " (", uri, ")")
     foreach(var) do v
         print(io, "\n  ")
         show(io, v)

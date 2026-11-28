@@ -19,6 +19,27 @@
     end
 end
 
+@testitem "read_data" begin
+    using HAPIClient: read_data
+    info = Dict("parameters" => [
+        Dict("name" => "Time", "type" => "isotime", "units" => "UTC", "length" => 24),
+        Dict("name" => "x", "type" => "double", "units" => "nT", "fill" => "-1e31"),
+    ])
+    t = ["2001-01-01T00:00:00.000Z", "2001-01-01T00:01:00.000Z"]
+    csv = Vector{UInt8}("$(t[1]),1.5\n$(t[2]),-1e31\n")
+    json = Vector{UInt8}("""{"status": {"code": 1200}, "data": [["$(t[1])", 1.5], ["$(t[2])", -1e31]]}""")
+    path = tempname()
+    write(path, csv)
+    for v in (read_data(path, info), read_data(csv, info), read_data(json, info))
+        @test isequal(parent(v.x), [1.5, NaN]) && times(v) == HAPIClient.hapi_times(t)
+    end
+    @test_nowarn display(read_data(csv, info))
+    # Empty ranges: an empty CSV body, or CDAWeb's JSON status without `data`
+    for body in (UInt8[], Vector{UInt8}("""{"status": {"code": 1201}}"""))
+        @test isempty(times(read_data(body, info)))
+    end
+end
+
 @testitem "server error message" begin
     # Kyoto answers a range outside the dataset's with HTTP 400 and a HAPI 1405 status naming the valid range
     @test_throws "available range" get_data("https://wdc.kugi.kyoto-u.ac.jp/hapi", "hour_dst", "", "1900-01-01", "1900-01-02")
