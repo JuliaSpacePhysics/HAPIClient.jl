@@ -28,7 +28,7 @@ function get_data(server, dataset, parameters, tmin, tmax; format = format(serve
     uri = URI(URI(url); query)
     verbose > 0 && @info "Getting data from $uri"
     info = @async get_parameters(server, dataset, parameters)
-    response = HTTP.get(uri; verbose, kw...)
+    response = _get(uri; verbose, kw...)
     meta = fetch(info)
     params = meta["parameters"]
 

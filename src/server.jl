@@ -47,7 +47,7 @@ format(_) = DEFAULT_FORMAT
 Get server capabilities.
 """
 function get_capabilities(server)
-    response = HTTP.get(url(server, "capabilities"))
+    response = _get(url(server, "capabilities"))
     return json_parse(response.body)
 end
 

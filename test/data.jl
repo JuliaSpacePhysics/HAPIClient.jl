@@ -19,6 +19,11 @@
     end
 end
 
+@testitem "server error message" begin
+    # Kyoto answers a range outside the dataset's with HTTP 400 and a HAPI 1405 status naming the valid range
+    @test_throws "available range" get_data("https://wdc.kugi.kyoto-u.ac.jp/hapi", "hour_dst", "", "1900-01-01", "1900-01-02")
+end
+
 @testitem "time dimension" begin
     using SpaceDataModel: timedim, dims
     t = HAPIClient.hapi_times(["2001-01-01T00:00:00Z", "2001-01-01T00:00:16Z"])
