@@ -6,26 +6,11 @@
     @test HAPIClient.get_capabilities(CDAWeb)["status"]["code"] == 1200
 end
 
-@testitem "Catalog" begin
-    @test length(hapi(CDAWeb)) > 0
-end
-
-@testitem "Dataset parameters" begin
-    server = "https://cdaweb.gsfc.nasa.gov/hapi"
-    dataset = "AC_H0_MFI"
-
-    meta = hapi(server, dataset)
-    parameters = meta["parameters"]
-    @test HAPIClient.parameters(parameters)[1].name == "Time"
-end
-
-
 @testitem "Parameters" begin
-    server = "https://cdaweb.gsfc.nasa.gov/hapi"
-    dataset = "AC_H0_MFI"
-    parameters = "Magnitude,BGSEc"
+    meta = hapi(CDAWeb, "AC_H0_MFI")
+    @test HAPIClient.parameters(meta["parameters"])[1].name == "Time"
 
-    meta = hapi(server, dataset, parameters)
-    @test meta["parameters"][1]["name"] == "Time"
-    @test length(meta["parameters"]) == 3
+    # Requested parameters come with the time column first
+    meta = hapi(CDAWeb, "AC_H0_MFI", "Magnitude,BGSEc")
+    @test [p["name"] for p in meta["parameters"]] == ["Time", "Magnitude", "BGSEc"]
 end

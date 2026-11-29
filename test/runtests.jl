@@ -7,6 +7,13 @@ using TestItems, TestItemRunner
     Aqua.test_all(HAPIClient)
 end
 
+@testitem "README" begin
+    readme = read(joinpath(pkgdir(HAPIClient), "README.md"), String)
+    code = join((m[1] for m in eachmatch(r"```julia\n(.*?)```"s, readme)), "\n")
+    code = replace(code, r"^using Pkg.*\n"m => "")  # don't reinstall the package under test
+    @test include_string(Module(), code) isa HAPIVariables
+end
+
 @testitem "HAPISchema" begin
     using HAPIClient: HAPISchema, get_data
     using SpaceDataModel: get_schema

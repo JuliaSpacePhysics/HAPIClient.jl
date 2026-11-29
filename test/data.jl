@@ -134,21 +134,6 @@ end
     @test_nowarn get_data("INTERMAGNET/aae/definitive/PT1M/xyzf/Field_Vector", start, stop)
 end
 
-@testitem "CDAWeb" begin
-    server = CDAWeb
-    dataset = "AC_H0_MFI"
-    parameters = "Magnitude,BGSEc"
-    tmin = "2001-01-01T05:00:00"
-    tmax = "2001-01-01T06:00:00"
-
-    @test_nowarn hapi(server, dataset, parameters, tmin, tmax)
-    @test_nowarn hapi(server, dataset, parameters, tmin, tmax; format = "json")
-    @time hapi(server, dataset, parameters, tmin, tmax)
-
-    B = hapi(server, dataset, parameters, tmin, tmax).BGSEc
-    @test HAPIClient.tdimnum(B) == 1
-end
-
 @testitem "types from metadata, fill as NaN" begin
     using HAPIClient: read_csv
     P(name, type, fill, extra...) = Dict{String, Any}("name" => name, "type" => type, "fill" => fill, extra...)
